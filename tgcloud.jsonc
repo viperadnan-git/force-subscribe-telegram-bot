@@ -1,0 +1,13 @@
+{
+    "static": {
+        "source": "dist",
+        // The app uses history paths, so a reload has to get index.html.
+        "spa": true,
+        "immutable": ["/assets/*"]
+    },
+    // Retries, delayed jobs, and whatever a killed run left behind.
+    "schedules": {
+        "jobs": { "task": "runJobs", "cron": "* * * * *" }
+    },
+    "$schema": "./node_modules/@tgcloud/cli/schema/tgcloud.json"
+}

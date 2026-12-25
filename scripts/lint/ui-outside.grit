@@ -1,0 +1,7 @@
+language css
+
+// A kit component is changed by a prop, never from outside.
+`$selector { $body }` where {
+    $selector <: r"(?s).*(?:\.ui-|\[\s*class\s*[~|^*]?=[^\]]*ui-).*",
+    register_diagnostic(span=$selector, message="Don't restyle a kit component from outside: give it a prop or variant.")
+}

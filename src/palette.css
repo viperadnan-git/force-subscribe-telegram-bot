@@ -1,0 +1,56 @@
+/* The app's colours, from its logo, light or dark as the person's Telegram is.
+   The join page leaves them off and takes their whole theme: see index.html. */
+
+:root {
+    --zip-field: var(--ui-card); /* over the zip */
+    --zip-ink: var(--ui-text);
+    --zip-teeth: var(--ui-button-bg);
+    --zip-slot: var(--ui-card); /* in the pull */
+    --zip-gap: color-mix(in srgb, var(--ui-button-bg) 15%, var(--ui-card));
+    --zip-gap-ink: var(--ui-text);
+}
+
+:root[data-ui-palette="zipped"] {
+    --ui-page: #17181b;
+    --ui-card: #25272c;
+    --ui-text: #fff;
+    --ui-muted: #a9adb7;
+    --ui-accent: #ff8a78;
+    --ui-button-bg: #ff6a55;
+    --ui-on-accent: #17181b;
+    --ui-quiet: color-mix(in srgb, var(--ui-muted) 20%, var(--ui-page));
+    --ui-danger: #ff6f91;
+    --ui-danger-bg: #cf2f62;
+    --ui-toggle-off: #7d828e;
+    --ui-separator: color-mix(in srgb, var(--ui-text) 9%, transparent);
+
+    --ui-font-title: Rubik, var(--ui-font);
+    --ui-weight-title: 800;
+
+    --zip-field: #ff6a55;
+    --zip-ink: #17181b;
+    --zip-teeth: #ffc62b;
+    --zip-slot: #17181b;
+    --zip-gap: #fff;
+    --zip-gap-ink: #17181b;
+}
+
+/* What the kit draws over the zip. */
+:root[data-ui-palette="zipped"] .zip-field {
+    --ui-text: var(--zip-ink);
+    --ui-muted: var(--zip-ink);
+}
+
+/* An older client has no light-dark(), and stays dark. */
+@supports (color: light-dark(#000, #fff)) {
+    :root[data-ui-palette="zipped"] {
+        color-scheme: var(--tg-color-scheme, dark);
+        --ui-page: light-dark(#eeeef1, #17181b);
+        --ui-card: light-dark(#fff, #25272c);
+        --ui-text: light-dark(#17181b, #fff);
+        --ui-muted: light-dark(#5f636c, #a9adb7);
+        --ui-accent: light-dark(#bf3a1e, #ff8a78);
+        --ui-danger: light-dark(#b0124f, #ff6f91);
+        --ui-toggle-off: light-dark(#868a94, #7d828e);
+    }
+}

@@ -1,0 +1,27 @@
+# Machine state and build output.
+.tgcloud/
+node_modules/
+dist/
+
+# Scratch that is fetched, not authored .
+.local/
+
+# The bot's token lives in .tgcloud/, but a stray .env is the other way one
+# reaches a commit.
+.env
+.env.*
+!.env.sample
+
+# Editors and the desktop.
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+*.log
+
+# The webhook server's SQLite file.
+data/
+
+# Local browser checks.
+.playwright-mcp/

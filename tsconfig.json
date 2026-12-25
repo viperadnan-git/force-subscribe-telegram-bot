@@ -1,0 +1,16 @@
+{
+    "files": [],
+    "references": [
+        { "path": "./tsconfig.app.json" },
+        { "path": "./tsconfig.node.json" }
+    ],
+    // Read by Bun, for the webhook server and the tests: tgcloud/ imports the
+    // platform's SDK by these names, and the app shares code with it.
+    "compilerOptions": {
+        "paths": {
+            "sdk": ["./server/sdk.js"],
+            "sdk/db": ["./server/schema.js"],
+            "$shared/*": ["./tgcloud/lib/shared/*"]
+        }
+    }
+}

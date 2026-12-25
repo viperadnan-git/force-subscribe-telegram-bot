@@ -1,0 +1,3 @@
+/* Imported here so no entry can load the app without the kit's tokens. */
+@import "$ui/base.css";
+@import "./palette.css";

@@ -1,0 +1,40 @@
+{
+    "name": "force-subscribe-telegram-bot",
+    "version": "2.0.0",
+    "private": true,
+    "type": "module",
+    "description": "A Telegram bot that asks people to join your channels before they can post in your group. Runs on Telegram Serverless, or on your own server with Bun.",
+    "homepage": "https://github.com/viperadnan-git/force-subscribe-telegram-bot",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/viperadnan-git/force-subscribe-telegram-bot.git"
+    },
+    "license": "GPL-3.0-or-later",
+    "author": "Adnan Ahmad",
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "lint": "biome check",
+        "format": "biome check --write",
+        "check": "biome ci && svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json && bun test ./tests",
+        "deploy": "vite build && tgcloud push && tgcloud migrate && bun run setup",
+        "setup": "tgcloud run tasks/setup",
+        "status": "tgcloud status",
+        "run": "tgcloud run",
+        "server": "vite build && bun server/index.js"
+    },
+    "dependencies": {
+        "dotenv": "^18.0.10"
+    },
+    "devDependencies": {
+        "@biomejs/biome": "2.6.12",
+        "@sveltejs/vite-plugin-svelte": "^7.4.0",
+        "@tgcloud/cli": "^0.3.0",
+        "@tsconfig/svelte": "^5.0.9",
+        "@types/node": "^26.6.12",
+        "svelte": "^5.63.0",
+        "svelte-check": "^4.8.2",
+        "typescript": "~6.0.3",
+        "vite": "^8.4.6"
+    }
+}

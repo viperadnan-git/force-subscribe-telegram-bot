@@ -1,0 +1,81 @@
+@import "./tokens.css";
+
+:root {
+    font-family: var(--ui-font);
+    font-size: var(--ui-body);
+    line-height: calc(10 / 7); /* 20px at 14 */
+    /* Telegram's theme, not the phone's: its script sets the variable. */
+    color-scheme: var(--tg-color-scheme, light dark);
+    -webkit-font-smoothing: antialiased;
+}
+
+* {
+    box-sizing: border-box;
+    /* The webview's own tap rectangle fights every :active style. */
+    -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+    margin: 0;
+    background: var(--ui-page);
+    color: var(--ui-text);
+    overscroll-behavior-y: none;
+}
+
+:where(button, a, label, input, select, textarea) {
+    touch-action: manipulation;
+}
+
+fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+button {
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+a {
+    color: var(--ui-accent);
+    text-decoration: none;
+}
+
+::placeholder {
+    color: var(--ui-muted);
+    opacity: 1;
+    transition: opacity 0.15s ease;
+}
+:focus::placeholder {
+    opacity: 0.4;
+}
+
+/* :where, so a component can still move it. No radius: the outline follows
+   the element's own. */
+:where(:focus-visible) {
+    outline: 2px solid var(--ui-accent);
+    outline-offset: 2px;
+}
+/* Inside the edge: a card clips its rows. */
+:where(.ui-card :focus-visible) {
+    outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        /* biome-ignore-start lint/complexity/noImportantStyles: over each component's own */
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        /* biome-ignore-end lint/complexity/noImportantStyles: over each component's own */
+    }
+}

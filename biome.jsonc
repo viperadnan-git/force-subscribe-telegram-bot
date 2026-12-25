@@ -1,0 +1,126 @@
+{
+    "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
+    "vcs": {
+        "enabled": true,
+        "clientKind": "git",
+        "useIgnoreFile": true
+    },
+    // Lets lint rules and plugins see a .svelte file's markup and <style>.
+    "html": { "experimentalFullSupportEnabled": true },
+    "plugins": [
+        {
+            "path": "./scripts/lint/ui-colour.grit",
+            "includes": [
+                "**",
+                "!**/src/lib/ui/tokens.css",
+                "!**/src/palette.css"
+            ]
+        },
+        {
+            "path": "./scripts/lint/ui-outside.grit",
+            "includes": ["**", "!**/src/lib/ui/**"]
+        },
+        {
+            "path": "./scripts/lint/ui-token.grit",
+            "includes": ["**", "!**/src/lib/ui/**", "!**/src/palette.css"]
+        }
+    ],
+    "formatter": {
+        "enabled": true,
+        "indentStyle": "space",
+        "indentWidth": 4
+    },
+    "linter": {
+        "enabled": true,
+        "rules": {
+            "preset": "recommended"
+        }
+    },
+    "assist": {
+        "enabled": true,
+        "actions": {
+            "source": {
+                "organizeImports": "on"
+            }
+        }
+    },
+    "overrides": [
+        {
+            "includes": ["tgcloud/lib/shared/**"],
+            "linter": {
+                "rules": {
+                    "style": {
+                        "noRestrictedImports": {
+                            "level": "error",
+                            "options": {
+                                "patterns": [
+                                    {
+                                        "group": [
+                                            "sdk",
+                                            "sdk/**",
+                                            "../**",
+                                            "lib/**"
+                                        ],
+                                        "message": "The Mini App loads lib/shared too: import only its siblings."
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "includes": ["src/**", "!src/lib/ui/**"],
+            "linter": {
+                "rules": {
+                    "style": {
+                        "noRestrictedImports": {
+                            "level": "error",
+                            "options": {
+                                "patterns": [
+                                    {
+                                        "group": [
+                                            "**/ui/primitives/**",
+                                            "**/ui/patterns/**",
+                                            "**/ui/telegram",
+                                            "**/ui/telegram/**",
+                                            "**/ui/*.css",
+                                            "/src/lib/ui/**"
+                                        ],
+                                        "message": "Import the kit through $ui."
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "includes": ["src/lib/ui/**"],
+            "linter": {
+                "rules": {
+                    "style": {
+                        "noRestrictedImports": {
+                            "level": "error",
+                            "options": {
+                                "patterns": [
+                                    {
+                                        "group": [
+                                            "../../**",
+                                            "$lib/**",
+                                            "$ui/**",
+                                            "/src/**"
+                                        ],
+                                        "message": "The kit imports only from inside src/lib/ui."
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    ]
+}

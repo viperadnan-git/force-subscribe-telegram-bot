@@ -1,0 +1,7 @@
+language css
+
+// The kit owns the --ui-* names.
+CssGenericProperty(name=$property, value=$value) where {
+    $property <: r"--ui-.*",
+    register_diagnostic(span=$property, message="--ui-* tokens are set only in the kit and src/palette.css. Use a name of your own.")
+}
